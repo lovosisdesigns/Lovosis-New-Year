@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071827">
+  <meta name="description"
+    content="Celebrate Christmas and welcome 2027 with Lovosis Technology. Count down to the New Year in UAE time.">
+  <title>A Season of Joy, A Brighter Tomorrow | Lovosis Technology</title>
+  <link rel="preload" href="fonts/cormorant-italic.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="festive-dubai.webp" as="image">
+  <style>
+    @font-face {
+      font-family: Cormorant;
+      src: url('fonts/cormorant-bold.woff') format('woff');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: Cormorant;
+      src: url('fonts/cormorant-italic.woff') format('woff');
+      font-weight: 700;
+      font-style: italic;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: Jost;
+      src: url('fonts/jost-regular.woff') format('woff');
+      font-weight: 400;
+      font-display: swap
+    }
+
+    @font-face {
+      font-family: Jost;
+      src: url('fonts/jost-bold.woff') format('woff');
+      font-weight: 700;
+      font-display: swap
+    }
+
+    :root {
+      color-scheme: dark;
+      --ivory: #fffaf0;
+      --gold: #f0cd8f;
+      --subtle: #c9d4e2;
+      --navy: #071827
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: #071827;
+      font-family: Jost, Arial, Helvetica, sans-serif;
+      color: var(--ivory)
+    }
+
+    .hero {
+      isolation: isolate;
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      padding: clamp(6rem, 13vh, 9rem) max(6.5vw, 28px) 4.75rem;
+      background: radial-gradient(ellipse at 78% 40%, #1d425b 0, #0a2438 40%, #071827 85%)
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -4;
+      background-image: url('festive-dubai.webp');
+      background-position: center right;
+      background-size: cover;
+      background-repeat: no-repeat;
+      transform-origin: 72% 60%;
+      animation: cinematic-pan 48s ease-in-out infinite alternate;
+      will-change: transform
+    }
+
+    @keyframes cinematic-pan {
+      0% {
+        transform: scale(1.025) translate3d(0, 0, 0)
+      }
+
+      100% {
+        transform: scale(1.06) translate3d(-.5%, .4%, 0)
+      }
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: -4;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s ease
+    }
+
+    .video-active .hero-video {
+      opacity: 1
+    }
+
+    .video-active .hero-bg {
+      animation: none;
+      transform: none
+    }
+
+    .video-active .effects,
+    .video-active .santa-flight {
+      display: none
+    }
+
+    .effects {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none
+    }
+
+    .is-paused .hero-bg,
+    .is-paused .santa-route {
+      animation-play-state: paused
+    }
+
+    .santa-flight {
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      overflow: hidden
+    }
+
+    .santa-route {
+      position: absolute;
+      top: clamp(65px, 11vh, 125px);
+      left: 0;
+      width: clamp(185px, 21vw, 310px);
+      animation: santa-crossing 29s linear -6.8s infinite;
+      will-change: transform;
+      opacity: .83
+    }
+
+    .santa-route img {
+      display: block;
+      width: 100%;
+      height: auto
+    }
+
+    @keyframes santa-crossing {
+      0% {
+        transform: translate3d(106vw, 8px, 0) scale(.83)
+      }
+
+      23% {
+        transform: translate3d(63vw, -12px, 0) scale(1)
+      }
+
+      56% {
+        transform: translate3d(12vw, 10px, 0) scale(.96)
+      }
+
+      87%,
+      100% {
+        transform: translate3d(-115%, -14px, 0) scale(.87)
+      }
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: linear-gradient(90deg, rgba(3, 15, 30, .76) 0%, rgba(3, 15, 30, .57) 29%, rgba(3, 15, 30, .17) 58%, rgba(3, 15, 30, 0) 83%), linear-gradient(0deg, rgba(5, 19, 33, .55), transparent 28%, transparent 85%, rgba(5, 19, 33, .20))
+    }
+
+    .topbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 2.2rem max(6.5vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem
+    }
+
+    .brand {
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-size: 1.13rem;
+      line-height: 1.25
+    }
+
+    .brand small {
+      display: block;
+      font-size: .60rem;
+      font-weight: 500;
+      letter-spacing: .29em;
+      margin-top: 4px;
+      color: var(--subtle)
+    }
+
+    .season {
+      font-size: .7rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: #fff8e8;
+      text-shadow: 0 1px 12px #071827
+    }
+
+    .hero-content {
+      width: min(735px, 100%);
+      padding: 2rem 0;
+      position: relative;
+      animation: hero-reveal .65s cubic-bezier(.19, 1, .22, 1) both
+    }
+
+    @keyframes hero-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .greeting {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: .88rem;
+      letter-spacing: .17em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #fbd49a;
+      margin: 0 0 1.1rem
+    }
+
+    .greeting::before {
+      content: "";
+      width: 38px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold))
+    }
+
+    h1 {
+      font-family: Cormorant, Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      font-style: italic;
+      font-size: clamp(3.6rem, 7.2vw, 7.25rem);
+      line-height: .94;
+      letter-spacing: -.035em;
+      margin: 0;
+      text-shadow: 0 3px 32px #020c1cbd
+    }
+
+    h1 .newyear {
+      display: block;
+      font-style: normal;
+      font-size: .73em;
+      line-height: 1.05;
+      letter-spacing: -.035em;
+      color: #f8cf87;
+      margin-top: .12em;
+      background: linear-gradient(115deg, #f7e5bb 8%, #ffd68d 38%, #fff6d5 50%, #e6b264 65%, #f4d293 95%);
+      background-size: 100% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
+    }
+
+    .message {
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      line-height: 1.7;
+      max-width: 555px;
+      margin: 1.25rem 0 2.1rem;
+      color: #e3eaf3;
+      text-shadow: 0 2px 8px #08182e
+    }
+
+    .festive-wish {
+      display: block;
+      font-size: 1.03em;
+      font-weight: 700;
+      color: #ffe5ad;
+      margin-top: .55rem
+    }
+
+    .countdown {
+      max-width: 660px
+    }
+
+    .countdown-title {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: #fff9ec;
+      margin-bottom: 1rem
+    }
+
+    .countdown-title span:first-child {
+      font-size: .82rem;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-weight: 700
+    }
+
+    .countdown-title::after {
+      content: "";
+      height: 1px;
+      background: linear-gradient(90deg, #f3d39b60, transparent);
+      flex: 1
+    }
+
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px
+    }
+
+    .unit {
+      min-width: 0;
+      padding: 1.15rem .4rem 1.05rem;
+      border: 1px solid rgba(246, 219, 174, .48);
+      border-radius: 13px;
+      text-align: center;
+      background: linear-gradient(155deg, rgba(44, 69, 96, .72), rgba(5, 18, 35, .76));
+      box-shadow: inset 0 1px 0 #fff3db28, 0 5px 15px #05142233
+    }
+
+    .number {
+      display: block;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: 'tnum';
+      font-weight: 400;
+      contain: layout paint;
+      line-height: .94;
+      font-size: clamp(1.85rem, 3.9vw, 3.6rem);
+      letter-spacing: -.035em;
+      color: var(--ivory)
+    }
+
+    .unit-label {
+      display: block;
+      font-size: .79rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: .75rem;
+      white-space: nowrap
+    }
+
+    .centis {
+      border-color: #f0cd8fa0;
+      background: linear-gradient(145deg, #68583cc9, #0a1726d3);
+      box-shadow: inset 0 1px 0 #f9dbab40, 0 0 14px #dfa85518
+    }
+
+    .centis .number {
+      color: var(--gold)
+    }
+
+    .centis .unit-label {
+      letter-spacing: 0
+    }
+
+    .short-label {
+      display: none
+    }
+
+    .time-note {
+      font-size: .88rem;
+      color: #c7d0dc;
+      margin: 1rem 0 0;
+      line-height: 1.5
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 1.8rem;
+      left: max(6.5vw, 28px);
+      right: max(6.5vw, 28px);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      color: #d9e2eb;
+      font-size: .73rem;
+      letter-spacing: .06em
+    }
+
+    .footline {
+      width: 42px;
+      height: 1px;
+      background: var(--gold);
+      display: inline-block;
+      margin-right: 9px;
+      vertical-align: middle
+    }
+
+    @media(max-width:760px) {
+      .hero {
+        min-height: 100svh;
+        padding: 8rem 24px 5rem;
+        align-items: center
+      }
+
+      .hero-bg {
+        background-position: 91% center
+      }
+
+      .hero-video {
+        object-position: 65% center
+      }
+
+      .santa-route {
+        top: 4.5rem;
+        width: clamp(132px, 38vw, 195px)
+      }
+
+      .hero::before {
+        background: linear-gradient(90deg, rgba(5, 19, 33, .82), rgba(5, 19, 33, .46)), linear-gradient(0deg, #0718278a, transparent 45%)
+      }
+
+      .topbar {
+        padding: 1.5rem 24px
+      }
+
+      .season {
+        font-size: .62rem;
+        letter-spacing: .08em
+      }
+
+      h1 {
+        font-size: clamp(2.7rem, 11.5vw, 5.4rem)
+      }
+
+      .greeting {
+        font-size: .7rem;
+        letter-spacing: .11em
+      }
+
+      .message {
+        margin: 1.1rem 0 1.7rem;
+        font-size: 1rem;
+        line-height: 1.55
+      }
+
+      .timer {
+        gap: 6px
+      }
+
+      .unit {
+        padding: .95rem .15rem
+      }
+
+      .number {
+        font-size: clamp(1.45rem, 5.1vw, 2.9rem)
+      }
+
+      .unit-label {
+        font-size: .66rem;
+        letter-spacing: .02em
+      }
+
+      .footer {
+        bottom: 1.5rem;
+        left: 24px;
+        right: 24px;
+        font-size: .68rem
+      }
+
+      .footer span:last-child {
+        display: none
+      }
+    }
+
+    @media(max-width:520px) {
+      .long-label {
+        display: none
+      }
+
+      .short-label {
+        display: inline
+      }
+
+      .centis .unit-label {
+        letter-spacing: .015em
+      }
+    }
+
+    @media(max-width:350px) {
+      .season {
+        display: none
+      }
+
+      .brand {
+        font-size: .98rem
+      }
+
+      .timer {
+        gap: 4px
+      }
+
+      .unit-label {
+        font-size: .56rem
+      }
+
+      .number {
+        font-size: 1.4rem
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .hero-bg,
+      .hero-content {
+        animation: none;
+        transform: none;
+        will-change: auto
+      }
+
+      .effects,
+      .hero-video {
+        display: none
+      }
+
+      .santa-route {
+        animation: none;
+        left: auto;
+        right: 8%;
+        transform: none;
+        will-change: auto
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <section class="hero" aria-labelledby="festive-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <!-- Add a compressed MP4/WebM to dist and set data-src below to activate the video.
+           The still background stays visible if the video is unavailable or autoplay is blocked. -->
+      <video class="hero-video" id="hero-video" data-src="" autoplay muted loop playsinline preload="none"
+        disablepictureinpicture aria-hidden="true"></video>
+      <div class="santa-flight" aria-hidden="true">
+        <div class="santa-route"><img src="santa-sleigh.webp" alt="" width="960" height="320" decoding="async"
+            fetchpriority="low"></div>
+      </div>
+      <canvas class="effects" id="effects" aria-hidden="true"></canvas>
+      <header class="topbar">
+        <div class="brand">
+          <img src="logo.png" alt="Lovosis Technology LLC"
+            style="width:180px; height:auto; display:block; object-fit:contain;">
+        </div>
+        <div class="season">Season's greetings</div>
+      </header>
+      <div class="hero-content">
+        <p class="greeting">A festive wish from Lovosis Technology</p>
+        <h1 id="festive-title">A Season of Joy.<span class="newyear">A Brighter Tomorrow.</span></h1>
+        <p class="message">As the city lights shine this Christmas, we celebrate the connections that made this year
+          special. Together, let's welcome a brighter, smarter 2027.<strong class="festive-wish">Merry Christmas &amp;
+            Happy New Year!</strong></p>
+        <div class="countdown" aria-label="Countdown to New Year 2027">
+          <div class="countdown-title"><span id="countdown-heading">Countdown to 2027</span></div>
+          <div class="timer" role="timer" aria-label="Time remaining until 1 January 2027 in Dubai">
+            <div class="unit"><span class="number" id="days">00</span><span class="unit-label">Days</span></div>
+            <div class="unit"><span class="number" id="hours">00</span><span class="unit-label">Hours</span></div>
+            <div class="unit"><span class="number" id="minutes">00</span><span class="unit-label">Minutes</span></div>
+            <div class="unit"><span class="number" id="seconds">00</span><span class="unit-label">Seconds</span></div>
+            <div class="unit centis"><span class="number" id="centiseconds">00</span><span class="unit-label"
+                title="Centiseconds"><span class="long-label">Centiseconds</span><span class="short-label"
+                  aria-label="Centiseconds">1/100s</span></span></div>
+          </div>
+          <p class="time-note" id="time-note">Midnight, 1 January 2027 · UAE time (GMT+4)</p>
+        </div>
+      </div>
+      <footer class="footer"><span><i class="footline"></i>Beyond Seasons. Beyond Innovation.</span><span>Dubai ·
+          UAE</span></footer>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const hero = document.querySelector('.hero');
+      const target = Date.parse('2027-01-01T00:00:00+04:00');
+      const boxes = ['days', 'hours', 'minutes', 'seconds', 'centiseconds'].map(id => document.getElementById(id));
+      let previous = [-1, -1, -1, -1, -1], finished = false;
+      function updateCountdown(now = Date.now()) {
+        const remaining = Math.max(0, Math.ceil((target - now) / 10));
+        const values = [Math.floor(remaining / 8640000), Math.floor(remaining % 8640000 / 360000),
+        Math.floor(remaining % 360000 / 6000), Math.floor(remaining % 6000 / 100), remaining % 100];
+        for (let i = 0; i < 5; i++) {
+          if (previous[i] !== values[i]) {
+            previous[i] = values[i];
+            boxes[i].textContent = String(values[i]).padStart(2, '0');
+          }
+        }
+        if (remaining === 0 && !finished) {
+          finished = true;
+          document.getElementById('countdown-heading').textContent = 'Welcome to 2027!';
+          document.getElementById('time-note').textContent = 'Happy New Year from Lovosis Technology.';
+        }
+        return remaining;
+      }
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const video = document.getElementById('hero-video');
+      const videoSource = video.dataset.src.trim();
+      let videoActive = false;
+      const fallback = () => {
+        videoActive = false; hero.classList.remove('video-active');
+      };
+      if (videoSource && !reducedMotion.matches) {
+        video.muted = true; video.defaultMuted = true;
+        video.addEventListener('playing', () => {
+          videoActive = true; hero.classList.add('video-active');
+        });
+        video.addEventListener('error', fallback);
+        video.src = videoSource;
+        video.preload = 'metadata';
+        video.play().catch(fallback);
+      }
+
+      // One lightweight canvas for all particles. No per-particle DOM, filters, or costly shadow blur.
+      const canvas = document.getElementById('effects');
+      const ctx = reducedMotion.matches ? null : canvas.getContext('2d', { alpha: true });
+      let w = 0, h = 0, flakes = [], bursts = [], lastEffects = 0, nextBurst = 0;
+      const resize = () => {
+        if (!ctx) return;
+        const rect = hero.getBoundingClientRect();
+        w = rect.width; h = rect.height;
+        const ratio = Math.min(1, Math.sqrt(750000 / Math.max(1, w * h)));
+        canvas.width = Math.max(1, Math.round(w * ratio));
+        canvas.height = Math.max(1, Math.round(h * ratio));
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        const count = w < 700 ? 20 : 40;
+        flakes = Array.from({ length: count }, () => {
+          const depth = Math.random();
+          return {
+            x: Math.random() * w, y: Math.random() * h, r: 0.7 + depth * 1.5,
+            v: 15 + depth * 23, alpha: .28 + depth * .35, phase: Math.random() * Math.PI * 2
+          };
+        });
+        bursts = []; nextBurst = 0;
+      };
+      if (ctx) {
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+      }
+      const colors = ['#ffce83', '#ffedcf', '#f7ad7c'];
+      function addBurst(now, x, y, size) {
+        const groups = colors.map(color => ({ color, rays: [] }));
+        for (let i = 0; i < 42; i++) {
+          const angle = i / 42 * Math.PI * 2 + (Math.random() - .5) * .09;
+          const radius = size * (.65 + Math.random() * .45);
+          groups[i % 3].rays.push([Math.cos(angle) * radius, Math.sin(angle) * radius]);
+        }
+        bursts.push({ time: now, x, y, groups });
+      }
+      function drawEffects(now) {
+        if (!ctx || videoActive || reducedMotion.matches || now - lastEffects < 33 || !w || !h) return;
+        const dt = lastEffects ? Math.min(.075, (now - lastEffects) / 1000) : .033;
+        lastEffects = now;
+        ctx.clearRect(0, 0, w, h);
+        // A smaller number of depth-varying flakes, batched by opacity.
+        ctx.fillStyle = '#fff';
+        for (const f of flakes) {
+          f.y += f.v * dt; f.x += 5 * dt;
+          if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w }
+          if (f.x > w + 5) f.x = -5;
+          ctx.globalAlpha = f.alpha;
+          ctx.beginPath();
+          ctx.arc(f.x + Math.sin(now * .0007 + f.phase) * 4, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (!nextBurst) {
+          addBurst(now - 650, w * .83, h * .15, Math.min(w, h) * .095);
+          nextBurst = now + 2000;
+        } else if (now >= nextBurst) {
+          addBurst(now, w * (.65 + Math.random() * .24), h * (.10 + Math.random() * .10), Math.min(w, h) * (.065 + Math.random() * .025));
+          nextBurst = now + 2600 + Math.random() * 1000;
+        }
+        bursts = bursts.filter(b => now - b.time < 3000);
+        ctx.lineWidth = 1.1; ctx.lineCap = 'round';
+        for (const b of bursts) {
+          const t = (now - b.time) / 1000, p = t / 3;
+          const expand = 1 - Math.exp(-t * 1.5);
+          const past = Math.max(0, t - .18);
+          const tail = 1 - Math.exp(-past * 1.5);
+          const gravity = 9 * t * t;
+          ctx.globalAlpha = Math.pow(1 - p, 1.4) * Math.min(1, t * 4) * .72;
+          for (const group of b.groups) {
+            ctx.strokeStyle = group.color; ctx.beginPath();
+            for (const [dx, dy] of group.rays) {
+              ctx.moveTo(b.x + dx * tail, b.y + dy * tail + 9 * past * past);
+              ctx.lineTo(b.x + dx * expand, b.y + dy * expand + gravity);
+            }
+            ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // Single frame scheduler, time-based counter; pause background work while hidden.
+      let frame = 0;
+      function tick(now) {
+        frame = 0;
+        updateCountdown();
+        drawEffects(now);
+        if (!document.hidden) frame = requestAnimationFrame(tick);
+      }
+      function resume() {
+        hero.classList.remove('is-paused');
+        if (videoSource && !reducedMotion.matches && video.paused) video.play().catch(fallback);
+        lastEffects = 0;
+        if (!frame) frame = requestAnimationFrame(tick);
+      }
+      function suspend() {
+        hero.classList.add('is-paused');
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        if (videoSource) video.pause();
+      }
+      document.addEventListener('visibilitychange', () => document.hidden ? suspend() : resume());
+      updateCountdown();
+      if (!document.hidden) frame = requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+
+</html>
