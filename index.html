@@ -585,6 +585,227 @@
         transform: none !important
       }
     }
+
+
+    /* 2027 midnight celebration and permanent New Year state. */
+    .new-year-aurora {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(ellipse at 86% 18%, rgba(255, 215, 139, .22), transparent 46%),
+        radial-gradient(ellipse at 16% 70%, rgba(235, 172, 93, .14), transparent 48%);
+    }
+
+    .new-year-celebrating .new-year-aurora {
+      animation: newYearAurora 9s ease-out both
+    }
+
+    @keyframes newYearAurora {
+      0% {
+        opacity: 0
+      }
+
+      16% {
+        opacity: .9
+      }
+
+      45% {
+        opacity: .6
+      }
+
+      100% {
+        opacity: 0
+      }
+    }
+
+    /* The final ten seconds get a subtle golden accent, not a flash. */
+    .final-countdown .unit:nth-child(4),
+    .final-countdown .centis {
+      border-color: #ffe5ad;
+      box-shadow: 0 0 24px #ffc66755, inset 0 1px 0 #f9dbab40;
+      transition: box-shadow .7s, border-color .7s
+    }
+
+    .new-year .hero-content {
+      animation: none;
+    }
+
+    .new-year #festive-title {
+      font-size: clamp(2.7rem, 6.2vw, 5.8rem);
+      line-height: 1;
+      animation: none;
+      will-change: auto
+    }
+
+    .new-year #festive-title .title-line {
+      display: block
+    }
+
+    .new-year #festive-title .newyear {
+      font-size: clamp(6rem, 13vw, 11rem);
+      line-height: .95;
+      letter-spacing: -.045em;
+      margin-top: .04em;
+      padding-bottom: .05em;
+      width: fit-content;
+      background: linear-gradient(115deg, #b8823b 0%, #ffe0a0 24%, #fffbea 43%, #e6ab59 67%, #f8d997 85%, #b8823b 100%);
+      background-size: 280% 100%;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 22px #e6b77145);
+      animation: newYearGold 7s ease-in-out infinite
+    }
+
+    @keyframes newYearGold {
+
+      0%,
+      100% {
+        background-position: 0% 50%
+      }
+
+      50% {
+        background-position: 100% 50%
+      }
+    }
+
+    .new-year-celebrating #festive-title .title-line {
+      animation: newYearTitleReveal 1.2s cubic-bezier(.16, 1, .3, 1) both
+    }
+
+    .new-year-celebrating #festive-title .newyear {
+      animation:
+        newYearNumberReveal 1.65s .2s cubic-bezier(.16, 1, .3, 1) both,
+        newYearGold 7s 1.85s ease-in-out infinite
+    }
+
+    @keyframes newYearTitleReveal {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0)
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0)
+      }
+    }
+
+    @keyframes newYearNumberReveal {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0) scale(.84)
+      }
+
+      68% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1.03)
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1)
+      }
+    }
+
+    .new-year-celebrating .message,
+    .new-year-celebrating .new-year-note {
+      animation: newYearTitleReveal 1.25s .65s ease-out both
+    }
+
+    .countdown[hidden],
+    .new-year-note[hidden] {
+      display: none !important
+    }
+
+    .new-year-note {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: .81rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: #ffe6b5;
+      margin: 0
+    }
+
+    .new-year-note::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: linear-gradient(90deg, #ffe5ad, transparent);
+      flex: 0 0 auto
+    }
+
+    /* Convert the loading bar into a completed golden line. */
+    .new-year .year-loading-text {
+      opacity: 1;
+      animation: none;
+      color: #fff1ca
+    }
+
+    .new-year .year-loading-light {
+      left: 0;
+      width: 100%;
+      animation: none;
+      background: linear-gradient(90deg, #b88741, #fff2c6, #d8a956)
+    }
+
+    /* Celebrate above either image or video backgrounds. */
+    .new-year-celebrating.video-active .effects {
+      display: block
+    }
+
+    @media(max-width:760px) {
+      .topbar .brand img {
+        max-width: 125px
+      }
+
+      .new-year #festive-title {
+        font-size: clamp(2.6rem, 10.5vw, 4.5rem)
+      }
+
+      .new-year #festive-title .newyear {
+        font-size: clamp(5.7rem, 24vw, 8rem)
+      }
+
+      .new-year .message {
+        margin-bottom: 1.3rem
+      }
+
+      .new-year-note {
+        font-size: .69rem;
+        letter-spacing: .04em
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .new-year #festive-title,
+      .new-year #festive-title .title-line,
+      .new-year #festive-title .newyear,
+      .new-year-celebrating .message,
+      .new-year-celebrating .new-year-note,
+      .new-year .year-loading-text,
+      .new-year .year-loading-light,
+      .new-year-aurora {
+        animation: none !important;
+        transform: none !important
+      }
+
+      .new-year-celebrating.video-active .effects {
+        display: none
+      }
+
+      .final-countdown .unit:nth-child(4),
+      .final-countdown .centis {
+        transition: none
+      }
+    }
   </style>
 </head>
 
@@ -607,6 +828,7 @@
             draggable="false">
         </div>
       </div>
+      <div class="new-year-aurora" aria-hidden="true"></div>
       <canvas class="effects" id="effects" aria-hidden="true"></canvas>
       <header class="topbar">
         <div class="brand">
@@ -614,7 +836,7 @@
             style="width:180px; height:auto; display:block; object-fit:contain;">
         </div>
         <div class="year-loading">
-          <span class="year-loading-text">2027 IS LOADING...</span>
+          <span class="year-loading-text" id="year-status">2027 IS LOADING...</span>
 
           <div class="year-loading-track" aria-hidden="true">
             <span class="year-loading-light"></span>
@@ -729,10 +951,10 @@
         </style>
       </header>
       <div class="hero-content">
-        <p class="greeting">A festive wish from Lovosis Technology</p>
+        <p class="greeting" id="festive-greeting">A festive wish from Lovosis Technology</p>
         <h1 id="festive-title">
-          Beyond the Season
-          <span class="newyear">New Possibilities</span>
+          <span class="title-line" id="festive-title-line">Beyond the Season</span>
+          <span class="newyear" id="festive-year-line">New Possibilities</span>
         </h1>
         <style>
           #festive-title {
@@ -793,10 +1015,12 @@
             }
           }
         </style>
-        <p class="message">As the city lights shine this Christmas, we celebrate the connections that made this year
-          special. Together, let's welcome a brighter, smarter 2027.<strong class="festive-wish">Merry Christmas &amp;
+        <p class="message"><span id="festive-message">As the city lights shine this Christmas, we celebrate the
+            connections that made this year
+            special. Together, let's welcome a brighter, smarter 2027.</span><strong class="festive-wish"
+            id="festive-wish">Merry Christmas &amp;
             Happy New Year!</strong></p>
-        <div class="countdown" aria-label="Countdown to New Year 2027">
+        <div class="countdown" id="countdown" aria-label="Countdown to New Year 2027">
           <div class="countdown-title"><span id="countdown-heading">Countdown to 2027</span></div>
           <div class="timer" role="timer" aria-label="Time remaining until 1 January 2027 in Dubai">
             <div class="unit"><span class="number" id="days">00</span><span class="unit-label">Days</span></div>
@@ -809,6 +1033,7 @@
           </div>
           <p class="time-note" id="time-note">Midnight, 1 January 2027 · UAE time (GMT+4)</p>
         </div>
+        <p class="new-year-note" id="new-year-note" role="status" hidden>Celebrating 2027 · Dubai, UAE</p>
       </div>
       <footer class="footer"><span><i class="footline"></i>Beyond Seasons. Beyond Innovation.</span><span>Dubai ·
           UAE</span></footer>
@@ -817,11 +1042,22 @@
   <script>
     (() => {
       const hero = document.querySelector('.hero');
-      const target = Date.parse('2027-01-01T00:00:00+04:00');
+      // Midnight in Dubai, independent of the visitor's local timezone.
+      // Use ?preview-new-year=1 in the URL to test a five-second countdown.
+      const PREVIEW_NEW_YEAR = new URLSearchParams(window.location.search).get('preview-new-year') === '1';
+      const target = PREVIEW_NEW_YEAR ? Date.now() + 5000 : Date.parse('2027-01-01T00:00:00+04:00');
+      const celebrationEnd = PREVIEW_NEW_YEAR ? target + 86400000 : Date.parse('2027-01-02T00:00:00+04:00');
+      const NEW_YEAR_CELEBRATION_MS = 18000;
+      let pendingCelebration = false;
+      let celebrationStart = null;
+      let nextCelebrationBurst = 0;
+      let celebrationConfetti = [];
       const boxes = ['days', 'hours', 'minutes', 'seconds', 'centiseconds'].map(id => document.getElementById(id));
       let previous = [-1, -1, -1, -1, -1], finished = false;
       function updateCountdown(now = Date.now()) {
+        if (finished) return 0;
         const remaining = Math.max(0, Math.ceil((target - now) / 10));
+        hero.classList.toggle('final-countdown', remaining > 0 && remaining <= 1000);
         const values = [Math.floor(remaining / 8640000), Math.floor(remaining % 8640000 / 360000),
         Math.floor(remaining % 360000 / 6000), Math.floor(remaining % 6000 / 100), remaining % 100];
         for (let i = 0; i < 5; i++) {
@@ -832,8 +1068,7 @@
         }
         if (remaining === 0 && !finished) {
           finished = true;
-          document.getElementById('countdown-heading').textContent = 'Welcome to 2027!';
-          document.getElementById('time-note').textContent = 'Happy New Year from Lovosis Technology.';
+          enterNewYear(now);
         }
         return remaining;
       }
@@ -868,7 +1103,7 @@
         '4.jpg',
         '5.jpg',
         '6.jpg',
-        
+
       ];
       const SLIDE_HOLD_MS = 6500;  // visible time before each fade
       const SLIDE_FADE_MS = 1800;  // smooth crossfade duration
@@ -1068,7 +1303,7 @@
 
       // One lightweight canvas for all particles. No per-particle DOM, filters, or costly shadow blur.
       const canvas = document.getElementById('effects');
-      const ctx = reducedMotion.matches ? null : canvas.getContext('2d', { alpha: true });
+      const ctx = canvas.getContext('2d', { alpha: true });
       let w = 0, h = 0, flakes = [], bursts = [], lastEffects = 0, nextBurst = 0;
       const resize = () => {
         if (!ctx) return;
@@ -1093,17 +1328,101 @@
         window.addEventListener('resize', resize, { passive: true });
       }
       const colors = ['#ffce83', '#ffedcf', '#f7ad7c'];
-      function addBurst(now, x, y, size) {
-        const groups = colors.map(color => ({ color, rays: [] }));
-        for (let i = 0; i < 42; i++) {
-          const angle = i / 42 * Math.PI * 2 + (Math.random() - .5) * .09;
+      const celebrationColors = ['#ffd27d', '#fff8dc', '#f3b466', '#e6f7ff', '#f4a6a0'];
+      function addBurst(now, x, y, size, celebration = false) {
+        const palette = celebration ? celebrationColors : colors;
+        const groups = palette.map(color => ({ color, rays: [] }));
+        const rays = celebration ? 64 : 42;
+        for (let i = 0; i < rays; i++) {
+          const angle = i / rays * Math.PI * 2 + (Math.random() - .5) * .09;
           const radius = size * (.65 + Math.random() * .45);
-          groups[i % 3].rays.push([Math.cos(angle) * radius, Math.sin(angle) * radius]);
+          groups[i % groups.length].rays.push([Math.cos(angle) * radius, Math.sin(angle) * radius]);
         }
         bursts.push({ time: now, x, y, groups });
       }
+
+      // Apply the New Year greeting once; it remains correct after midnight.
+      function enterNewYear(now) {
+        hero.classList.remove('final-countdown');
+        hero.classList.add('new-year');
+        document.title = 'Happy New Year 2027 | Lovosis Technology';
+        document.getElementById('festive-greeting').textContent = 'A New Year wish from Lovosis Technology';
+        document.getElementById('festive-title-line').textContent = 'Happy New Year';
+        document.getElementById('festive-year-line').textContent = '2027';
+        document.getElementById('festive-message').textContent =
+          'Here’s to new opportunities, meaningful connections and a brighter, smarter future.';
+        document.getElementById('festive-wish').textContent = 'Wishing you a successful and wonderful 2027!';
+        document.getElementById('year-status').textContent = 'WELCOME TO 2027';
+        document.getElementById('countdown').hidden = true;
+        document.getElementById('new-year-note').hidden = false;
+        // Animate on January 1, including visitors arriving later that day.
+        // After January 1, show the permanent greeting without the big burst.
+        pendingCelebration = now < celebrationEnd && !reducedMotion.matches;
+      }
+
+      function makeConfetti() {
+        const size = 3 + Math.random() * 5;
+        return {
+          x: Math.random() * w,
+          y: -8 - Math.random() * h * .38,
+          vy: 50 + Math.random() * 105,
+          vx: -22 + Math.random() * 44,
+          size,
+          phase: Math.random() * Math.PI * 2,
+          spin: (Math.random() - .5) * 4,
+          color: celebrationColors[Math.floor(Math.random() * celebrationColors.length)]
+        };
+      }
+
+      function updateCelebration(now) {
+        if (pendingCelebration && !document.hidden) {
+          pendingCelebration = false;
+          if (reducedMotion.matches || Date.now() >= celebrationEnd) return;
+          celebrationStart = now;
+          nextCelebrationBurst = now;
+          hero.classList.add('new-year-celebrating');
+          resize();
+          celebrationConfetti = ctx ? Array.from({ length: w < 700 ? 48 : 90 }, makeConfetti) : [];
+        }
+        if (celebrationStart !== null &&
+          (now - celebrationStart >= NEW_YEAR_CELEBRATION_MS || reducedMotion.matches)) {
+          celebrationStart = null;
+          hero.classList.remove('new-year-celebrating');
+          celebrationConfetti = [];
+          bursts = [];
+          nextBurst = 0;
+          lastEffects = 0;
+          if (ctx) ctx.clearRect(0, 0, w, h);
+        }
+      }
+
+      function drawConfetti(now, dt) {
+        const elapsed = now - celebrationStart;
+        const fade = Math.min(1, (NEW_YEAR_CELEBRATION_MS - elapsed) / 2500);
+        for (let i = 0; i < celebrationConfetti.length; i++) {
+          const p = celebrationConfetti[i];
+          p.y += p.vy * dt;
+          p.x += (p.vx + Math.sin(now * .0017 + p.phase) * 16) * dt;
+          if (p.x > w + 12) p.x = -12;
+          if (p.x < -12) p.x = w + 12;
+          if (p.y > h + 20) {
+            if (elapsed < 11000) celebrationConfetti[i] = makeConfetti();
+            continue;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.phase + elapsed * .001 * p.spin);
+          ctx.globalAlpha = fade * (.55 + .35 * Math.abs(Math.sin(now * .003 + p.phase)));
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size * .3, p.size, p.size * .6);
+          ctx.restore();
+        }
+        ctx.globalAlpha = 1;
+      }
+
       function drawEffects(now) {
-        if (!ctx || videoActive || reducedMotion.matches || now - lastEffects < 33 || !w || !h) return;
+        const celebrating = celebrationStart !== null;
+        if (!ctx || (videoActive && !celebrating) || reducedMotion.matches || now - lastEffects < 33 || !w || !h) return;
         const dt = lastEffects ? Math.min(.075, (now - lastEffects) / 1000) : .033;
         lastEffects = now;
         ctx.clearRect(0, 0, w, h);
@@ -1118,7 +1437,17 @@
           ctx.arc(f.x + Math.sin(now * .0007 + f.phase) * 4, f.y, f.r, 0, Math.PI * 2);
           ctx.fill();
         }
-        if (!nextBurst) {
+        if (celebrating) {
+          const elapsed = now - celebrationStart;
+          if (now >= nextCelebrationBurst && elapsed < NEW_YEAR_CELEBRATION_MS - 2800) {
+            const radius = Math.min(w, h) * (w < 700 ? .17 : .15);
+            const left = elapsed < 100 ? .19 : .12 + Math.random() * .23;
+            const right = .67 + Math.random() * .22;
+            addBurst(now - 100, w * left, h * (.14 + Math.random() * .18), radius, true);
+            addBurst(now - 100, w * right, h * (.15 + Math.random() * .25), radius * 1.14, true);
+            nextCelebrationBurst = now + 900 + Math.random() * 250;
+          }
+        } else if (!nextBurst) {
           addBurst(now - 650, w * .83, h * .15, Math.min(w, h) * .095);
           nextBurst = now + 2000;
         } else if (now >= nextBurst) {
@@ -1144,6 +1473,7 @@
           }
         }
         ctx.globalAlpha = 1;
+        if (celebrating) drawConfetti(now, dt);
       }
 
       // Single frame scheduler, time-based counter; pause background work while hidden.
@@ -1151,6 +1481,7 @@
       function tick(now) {
         frame = 0;
         updateCountdown();
+        updateCelebration(now);
         drawBackground(now);
         drawSanta(now);
         drawEffects(now);
@@ -1158,6 +1489,7 @@
       }
       function resume() {
         hero.classList.remove('is-paused');
+        updateCountdown();
         if (videoSource && !reducedMotion.matches && video.paused) video.play().catch(fallback);
         lastEffects = 0;
         lastFlightFrame = null;
@@ -1172,6 +1504,9 @@
         if (videoSource) video.pause();
       }
       document.addEventListener('visibilitychange', () => document.hidden ? suspend() : resume());
+      if (PREVIEW_NEW_YEAR) {
+        document.getElementById('time-note').textContent = 'Preview mode · New Year animation starts in 5 seconds';
+      }
       updateCountdown();
       if (!document.hidden) frame = requestAnimationFrame(tick);
     })();
