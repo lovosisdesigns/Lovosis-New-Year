@@ -9,7 +9,7 @@
     content="Celebrate Christmas and welcome 2027 with Lovosis Technology. Count down to the New Year in UAE time.">
   <title>A Season of Joy, A Brighter Tomorrow | Lovosis Technology</title>
   <link rel="preload" href="fonts/cormorant-italic.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="festive-dubai.webp" as="image">
+  <link rel="preload" href="Dubai_Christmas.webp" as="image">
   <style>
     @font-face {
       font-family: Cormorant;
@@ -76,13 +76,36 @@
       position: absolute;
       inset: 0;
       z-index: -4;
-      background-image: url('santa.png');
-      background-position: center right;
-      background-size: cover;
-      background-repeat: no-repeat;
+      overflow: hidden;
       transform-origin: 72% 60%;
       animation: cinematic-pan 48s ease-in-out infinite alternate;
       will-change: transform
+    }
+
+    /* Two full-size layers: the current image stays opaque while
+       the next decoded image fades in above it. */
+    .hero-bg-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center right;
+      opacity: 0;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none
+    }
+
+    .hero-bg-slide.is-visible {
+      opacity: 1
+    }
+
+    .hero-bg-slide.is-entering {
+      z-index: 1;
+      transition: opacity var(--background-fade, 1800ms) cubic-bezier(.4, 0, .2, 1);
+      will-change: opacity
     }
 
     @keyframes cinematic-pan {
@@ -117,8 +140,7 @@
       transform: none
     }
 
-    .video-active .effects,
-    .video-active .santa-flight {
+    .video-active .effects {
       display: none
     }
 
@@ -131,52 +153,47 @@
       pointer-events: none
     }
 
-    .is-paused .hero-bg,
-    .is-paused .santa-route {
+    .is-paused .hero-bg {
       animation-play-state: paused
     }
 
+    /* Santa stays behind the text, but above the dark background overlay. */
     .santa-flight {
       position: absolute;
       inset: 0;
-      z-index: -3;
+      z-index: -1;
       pointer-events: none;
       overflow: hidden
     }
 
+    /* The non-animated fallback is at the bottom-right. */
     .santa-route {
       position: absolute;
-      top: clamp(65px, 11vh, 125px);
-      left: 0;
+      right: 5%;
+      bottom: clamp(55px, 9%, 108px);
       width: clamp(185px, 21vw, 310px);
-      animation: santa-crossing 29s linear -6.8s infinite;
-      will-change: transform;
-      opacity: .83
+      aspect-ratio: 3 / 1;
+      opacity: .96;
+      transform-origin: center;
+      pointer-events: none;
+    }
+
+    .santa-route.is-flying {
+      top: 0;
+      left: 0;
+      right: auto;
+      bottom: auto;
+      will-change: transform
     }
 
     .santa-route img {
       display: block;
       width: 100%;
-      height: auto
-    }
-
-    @keyframes santa-crossing {
-      0% {
-        transform: translate3d(106vw, 8px, 0) scale(.83)
-      }
-
-      23% {
-        transform: translate3d(63vw, -12px, 0) scale(1)
-      }
-
-      56% {
-        transform: translate3d(12vw, 10px, 0) scale(.96)
-      }
-
-      87%,
-      100% {
-        transform: translate3d(-115%, -14px, 0) scale(.87)
-      }
+      height: auto;
+      transform-origin: center;
+      filter: drop-shadow(0 4px 9px rgba(20, 12, 6, .30));
+      user-select: none;
+      -webkit-user-drag: none
     }
 
     .hero::before {
@@ -189,6 +206,7 @@
 
     .topbar {
       position: absolute;
+      z-index: 2;
       top: 0;
       left: 0;
       right: 0;
@@ -225,6 +243,7 @@
     }
 
     .hero-content {
+      z-index: 1;
       width: min(735px, 100%);
       padding: 2rem 0;
       position: relative;
@@ -398,6 +417,7 @@
 
     .footer {
       position: absolute;
+      z-index: 2;
       bottom: 1.8rem;
       left: max(6.5vw, 28px);
       right: max(6.5vw, 28px);
@@ -426,8 +446,8 @@
         align-items: center
       }
 
-      .hero-bg {
-        background-position: 91% center
+      .hero-bg-slide {
+        object-position: 91% center
       }
 
       .hero-video {
@@ -435,7 +455,8 @@
       }
 
       .santa-route {
-        top: 4.5rem;
+        right: 3%;
+        bottom: 3.6rem;
         width: clamp(132px, 38vw, 195px)
       }
 
@@ -546,12 +567,22 @@
         display: none
       }
 
-      .santa-route {
-        animation: none;
+      .hero-bg-slide.is-entering {
+        transition: none
+      }
+
+      .santa-route,
+      .santa-route.is-flying {
+        top: auto;
         left: auto;
-        right: 8%;
-        transform: none;
+        right: 5%;
+        bottom: clamp(55px, 9%, 108px);
+        transform: none !important;
         will-change: auto
+      }
+
+      .santa-route img {
+        transform: none !important
       }
     }
   </style>
@@ -560,14 +591,21 @@
 <body>
   <main>
     <section class="hero" aria-labelledby="festive-title">
-      <div class="hero-bg" aria-hidden="true"></div>
+      <!-- Background slider: first image is visible immediately, with no JavaScript required. -->
+      <div class="hero-bg" aria-hidden="true">
+        <img class="hero-bg-slide is-visible" src="Dubai_Christmas.webp" alt="" decoding="async" fetchpriority="high"
+          draggable="false">
+        <img class="hero-bg-slide" alt="" draggable="false">
+      </div>
       <!-- Add a compressed MP4/WebM to dist and set data-src below to activate the video.
            The still background stays visible if the video is unavailable or autoplay is blocked. -->
       <video class="hero-video" id="hero-video" data-src="" autoplay muted loop playsinline preload="none"
         disablepictureinpicture aria-hidden="true"></video>
       <div class="santa-flight" aria-hidden="true">
-        <div class="santa-route"><img src="santa-sleigh.webp" alt="" width="960" height="320" decoding="async"
-            fetchpriority="low"></div>
+        <div class="santa-route">
+          <img src="santa-sleigh.webp" alt="" width="960" height="320" decoding="async" fetchpriority="low"
+            draggable="false">
+        </div>
       </div>
       <canvas class="effects" id="effects" aria-hidden="true"></canvas>
       <header class="topbar">
@@ -575,11 +613,186 @@
           <img src="logo.png" alt="Lovosis Technology LLC"
             style="width:180px; height:auto; display:block; object-fit:contain;">
         </div>
-        <div class="season">Season's greetings</div>
+        <div class="year-loading">
+          <span class="year-loading-text">2027 IS LOADING...</span>
+
+          <div class="year-loading-track" aria-hidden="true">
+            <span class="year-loading-light"></span>
+          </div>
+        </div>
+
+        <style>
+          .topbar {
+            z-index: 100;
+          }
+
+          .year-loading {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            width: 170px;
+          }
+
+          .year-loading-text {
+            color: #ffe6b5;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-align: center;
+            white-space: nowrap;
+            animation: yearGlow 3s ease-in-out infinite;
+          }
+
+          /* Loading track */
+
+          .year-loading-track {
+            position: relative;
+            width: 100%;
+            height: 4px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, .15);
+          }
+
+          /* Animated golden light */
+
+          .year-loading-light {
+            position: absolute;
+            top: 0;
+            left: -60%;
+            width: 60%;
+            height: 100%;
+            border-radius: 20px;
+
+            background: linear-gradient(90deg,
+                transparent,
+                #d4a45c,
+                #fff5d1,
+                #ffd477,
+                transparent);
+
+            box-shadow: 0 0 15px #ffd477;
+            animation: yearLoading 2.8s ease-in-out infinite;
+          }
+
+          @keyframes yearLoading {
+            0% {
+              left: -60%;
+            }
+
+            100% {
+              left: 100%;
+            }
+          }
+
+          @keyframes yearGlow {
+
+            0%,
+            100% {
+              opacity: .7;
+            }
+
+            50% {
+              opacity: 1;
+              text-shadow: 0 0 15px #ffd477;
+            }
+          }
+
+          /* Responsive design */
+
+          @media (max-width: 760px) {
+            .year-loading {
+              width: 125px;
+            }
+
+            .year-loading-text {
+              font-size: 9px;
+              letter-spacing: 1px;
+            }
+
+            .year-loading-track {
+              height: 3px;
+            }
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+
+            .year-loading-text,
+            .year-loading-light {
+              animation: none;
+            }
+
+            .year-loading-light {
+              left: 20%;
+            }
+          }
+        </style>
       </header>
       <div class="hero-content">
         <p class="greeting">A festive wish from Lovosis Technology</p>
-        <h1 id="festive-title">A Season of Joy.<span class="newyear">A Brighter Tomorrow.</span></h1>
+        <h1 id="festive-title">
+          Beyond the Season
+          <span class="newyear">New Possibilities</span>
+        </h1>
+        <style>
+          #festive-title {
+            animation: smoothFloat 6s ease-in-out infinite;
+            will-change: transform;
+          }
+
+          #festive-title .newyear {
+            display: block;
+
+            background: linear-gradient(110deg,
+                #d4a45c,
+                #ffe5ad,
+                #fff9e8,
+                #f8cf87,
+                #d4a45c);
+
+            background-size: 300% 100%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            animation: goldenFlow 6s ease-in-out infinite;
+          }
+
+          /* Continuous floating */
+          @keyframes smoothFloat {
+
+            0%,
+            100% {
+              transform: translateY(0);
+            }
+
+            50% {
+              transform: translateY(-6px);
+            }
+          }
+
+          /* Seamless golden shimmer */
+          @keyframes goldenFlow {
+
+            0%,
+            100% {
+              background-position: 0% 50%;
+            }
+
+            50% {
+              background-position: 100% 50%;
+            }
+          }
+
+          /* Reduced-motion support */
+          @media (prefers-reduced-motion: reduce) {
+
+            #festive-title,
+            #festive-title .newyear {
+              animation: none;
+            }
+          }
+        </style>
         <p class="message">As the city lights shine this Christmas, we celebrate the connections that made this year
           special. Together, let's welcome a brighter, smarter 2027.<strong class="festive-wish">Merry Christmas &amp;
             Happy New Year!</strong></p>
@@ -640,6 +853,217 @@
         video.src = videoSource;
         video.preload = 'metadata';
         video.play().catch(fallback);
+      }
+
+      // ==============================================================
+      // BACKGROUND IMAGE SLIDER SETTINGS
+      // Add or rename the additional background images here.
+      // Keep these files next to this HTML file (or use their actual paths).
+      // ==============================================================
+      const backgroundLayers = Array.from(hero.querySelectorAll('.hero-bg-slide'));
+      const BACKGROUND_IMAGES = [
+        backgroundLayers[0].getAttribute('src'), // Dubai_Christmas.webp
+        'Christmas.png',
+        '3.jpg',
+        '4.jpg',
+        '5.jpg',
+        '6.jpg',
+        
+      ];
+      const SLIDE_HOLD_MS = 6500;  // visible time before each fade
+      const SLIDE_FADE_MS = 1800;  // smooth crossfade duration
+
+      hero.style.setProperty('--background-fade', SLIDE_FADE_MS + 'ms');
+
+      let activeBackgroundLayer = 0;
+      let currentBackgroundIndex = 0;
+      let nextBackgroundAt = performance.now() + SLIDE_HOLD_MS;
+      let readyBackground = null;
+      let backgroundLoading = false;
+      let backgroundExhausted = false;
+      let backgroundFade = null;
+      const unavailableBackgrounds = new Set();
+
+      // Decode only the next image, then reuse that exact image element.
+      // Missing files are skipped while the currently displayed slide stays visible.
+      function loadBackgroundImage(path) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.alt = '';
+          img.draggable = false;
+          img.decoding = 'async';
+          img.onload = async () => {
+            if (typeof img.decode === 'function') {
+              try { await img.decode(); } catch (_) { /* already loaded */ }
+            }
+            resolve(img);
+          };
+          img.onerror = () => reject(new Error('Background image could not load: ' + path));
+          img.src = path;
+        });
+      }
+
+      async function prepareNextBackground() {
+        if (backgroundLoading || readyBackground || backgroundExhausted ||
+          BACKGROUND_IMAGES.length < 2) return;
+
+        backgroundLoading = true;
+        try {
+          for (let step = 1; step < BACKGROUND_IMAGES.length; step++) {
+            const index = (currentBackgroundIndex + step) % BACKGROUND_IMAGES.length;
+            const path = BACKGROUND_IMAGES[index];
+            if (!path || path === BACKGROUND_IMAGES[currentBackgroundIndex] ||
+              unavailableBackgrounds.has(path)) continue;
+            try {
+              const img = await loadBackgroundImage(path);
+              readyBackground = { index, img };
+              return;
+            } catch (error) {
+              unavailableBackgrounds.add(path);
+              console.warn(error.message);
+            }
+          }
+          // Only one working image remains; keep it displayed.
+          backgroundExhausted = true;
+        } finally {
+          backgroundLoading = false;
+        }
+      }
+
+      function drawBackground(now) {
+        // Complete an in-progress fade even if playback is paused or reduced.
+        if (backgroundFade) {
+          if (now < backgroundFade.end && !reducedMotion.matches) return;
+
+          backgroundLayers[activeBackgroundLayer].classList.remove('is-visible');
+          backgroundFade.img.classList.remove('is-entering');
+          activeBackgroundLayer = backgroundFade.layer;
+          currentBackgroundIndex = backgroundFade.index;
+          backgroundFade = null;
+          nextBackgroundAt = now + SLIDE_HOLD_MS;
+        }
+
+        if (reducedMotion.matches || videoActive || document.hidden ||
+          BACKGROUND_IMAGES.length < 2) return;
+
+        if (!readyBackground) {
+          prepareNextBackground();
+          return;
+        }
+        if (now < nextBackgroundAt) return;
+
+        const nextLayer = 1 - activeBackgroundLayer;
+        const next = readyBackground;
+        readyBackground = null;
+        next.img.className = 'hero-bg-slide is-entering';
+        backgroundLayers[nextLayer].replaceWith(next.img);
+        backgroundLayers[nextLayer] = next.img;
+
+        // Establish opacity: 0 before starting the fade to opacity: 1.
+        // The outgoing slide remains fully opaque beneath it.
+        void next.img.offsetWidth;
+        next.img.classList.add('is-visible');
+
+        backgroundFade = {
+          layer: nextLayer,
+          index: next.index,
+          img: next.img,
+          end: now + SLIDE_FADE_MS
+        };
+      }
+
+      // Smooth, responsive oval flight: top-right -> upper-left ->
+      // bottom-left -> bottom-right -> top-right. Turns happen off-screen.
+      // The supplied transparent WEBP is assumed to face left.
+      const sleigh = hero.querySelector('.santa-route');
+      const sleighImage = sleigh.querySelector('img');
+      const FLIGHT_DURATION = 24000; // milliseconds for one complete circuit
+      const ORIGINAL_FACES_LEFT = true; // set false if your WEBP faces right
+      const TWO_PI = Math.PI * 2;
+      const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+      let flightElapsed = 0;
+      let lastFlightFrame = null;
+      let flightWidth = 0, flightHeight = 0, sleighWidth = 0, sleighHeight = 0;
+      let previousFacing = null;
+
+      function measureSanta() {
+        flightWidth = hero.clientWidth;
+        flightHeight = hero.clientHeight;
+        sleighWidth = sleigh.offsetWidth;
+        sleighHeight = sleigh.offsetHeight;
+      }
+
+      function configureSanta() {
+        lastFlightFrame = null;
+        previousFacing = null;
+        sleigh.classList.toggle('is-flying', !reducedMotion.matches);
+        if (reducedMotion.matches) {
+          sleigh.style.transform = '';
+          sleighImage.style.transform = '';
+        }
+        measureSanta();
+      }
+
+      function drawSanta(now) {
+        if (reducedMotion.matches || !flightWidth || !flightHeight || !sleighWidth) return;
+
+        if (lastFlightFrame !== null) {
+          // Prevent jumps when a tab becomes active again or frames are delayed.
+          flightElapsed += clamp(now - lastFlightFrame, 0, 100);
+        }
+        lastFlightFrame = now;
+
+        // Start in the visible bottom-right corner rather than off-screen.
+        const angle = 5.08 + (flightElapsed % FLIGHT_DURATION) / FLIGHT_DURATION * TWO_PI;
+        const sine = Math.sin(angle);
+        const cosine = Math.cos(angle);
+        const w = flightWidth, h = flightHeight;
+
+        // The path adapts to the hero itself, not the screen size.
+        const topLane = clamp(h * .16, sleighHeight / 2 + 40, h * .39);
+        const bottomLane = Math.max(h * .61, h - Math.max(68, h * .13, sleighHeight / 2 + 28));
+        const middleY = (topLane + bottomLane) / 2;
+        const radiusY = Math.max(0, (bottomLane - topLane) / 2);
+        const radiusX = w / 2 + sleighWidth * .72 + 32;
+
+        const x = w / 2 + radiusX * cosine;
+        const y = middleY - radiusY * sine + Math.sin(angle * 3) * 5;
+        const depth = .93 - .11 * sine; // farther in sky, slightly larger near bottom
+        const dx = -radiusX * sine;
+        const dy = -radiusY * cosine + 15 * Math.cos(angle * 3);
+        const flyingLeft = dx < 0;
+
+        // Gently pitch the sleigh with its direction of travel.
+        const pitch = clamp(Math.atan2(dy, Math.max(1, Math.abs(dx))) * 180 / Math.PI,
+          -13, 13) * (flyingLeft ? -1 : 1);
+
+        // Mirroring is only visible after the sleigh returns from an off-screen turn.
+        if (previousFacing !== flyingLeft) {
+          const mirror = flyingLeft === ORIGINAL_FACES_LEFT ? 1 : -1;
+          sleighImage.style.transform = 'scaleX(' + mirror + ')';
+          previousFacing = flyingLeft;
+        }
+
+        sleigh.style.transform = 'translate3d(' + (x - sleighWidth / 2).toFixed(2) + 'px,' +
+          (y - sleighHeight / 2).toFixed(2) + 'px,0) rotate(' + pitch.toFixed(2) +
+          'deg) scale(' + depth.toFixed(3) + ')';
+      }
+
+      configureSanta();
+      drawSanta(performance.now());
+      window.addEventListener('resize', measureSanta, { passive: true });
+      if ('ResizeObserver' in window) {
+        const santaResizeObserver = new ResizeObserver(measureSanta);
+        santaResizeObserver.observe(hero);
+        santaResizeObserver.observe(sleigh);
+      }
+      if (typeof reducedMotion.addEventListener === 'function') {
+        reducedMotion.addEventListener('change', () => {
+          configureSanta();
+          drawSanta(performance.now());
+        });
+      } else if (typeof reducedMotion.addListener === 'function') {
+        reducedMotion.addListener(configureSanta);
       }
 
       // One lightweight canvas for all particles. No per-particle DOM, filters, or costly shadow blur.
@@ -727,6 +1151,8 @@
       function tick(now) {
         frame = 0;
         updateCountdown();
+        drawBackground(now);
+        drawSanta(now);
         drawEffects(now);
         if (!document.hidden) frame = requestAnimationFrame(tick);
       }
@@ -734,10 +1160,13 @@
         hero.classList.remove('is-paused');
         if (videoSource && !reducedMotion.matches && video.paused) video.play().catch(fallback);
         lastEffects = 0;
+        lastFlightFrame = null;
+        nextBackgroundAt = performance.now() + SLIDE_HOLD_MS;
         if (!frame) frame = requestAnimationFrame(tick);
       }
       function suspend() {
         hero.classList.add('is-paused');
+        lastFlightFrame = null;
         if (frame) cancelAnimationFrame(frame);
         frame = 0;
         if (videoSource) video.pause();
